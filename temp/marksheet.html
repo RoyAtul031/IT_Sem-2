@@ -1,0 +1,78 @@
+<html><head><title></title></head>
+<body>
+<form name='kg'>
+<table align="center"bordercolor="midnightblue"width="50%"style="border-radius:20px;">
+<tr>
+<th style="background-color:red;color:white;font-size:30px;"colspan="3">marksheet</th>
+</tr>
+<tr>
+<th>SUB-1:<input name="m1"size="4"></th>
+<th>Out of:<input name="m1f"size="4"></th>
+<th>percentage:<input name="per1"size="4"></th>
+</tr>
+<tr>
+<th>SUB-2:<input name="m2"size="4"></th>
+<th>Out of:<input name="m2f"size="4"></th>
+<th>percentage:<input name="per2"size="4"></th>
+</tr>
+<tr>
+<th>SUB-3:<input name="m3"size="4"></th>
+<th>Out of:<input name="m3f"size="4"></th>
+<th>percentage:<input name="per3"size="4"></th>
+</tr>
+<tr>
+<th>SUB-4:<input name="m4"size="4"></th>
+<th>Out of:<input name="m4f"size="4"></th>
+<th>percentage:<input name="per4"size="4"></th>
+</tr>
+<tr>
+<th>SUB-5:<input name="m5"size="4"></th>
+<th>Out of:<input name="m5f"size="4"></th>
+<th>percentage:<input name="per5"size="4"></th>
+</tr>
+<tr><th colspan="3">PERCENTAGE:<input name="per"size="6"></th></tr>
+<tr><th colspan="3">GRADE: &nbsp&nbsp<input name='grade'size="6"></th></tr>
+<tr><td align="center"colspan="3"><input type="reset"value="RESET"></td></tr>
+</table>
+</form></body></html>
+<script type="text/javascript">
+function result(res)
+{
+	var m1p=0;
+	m1v=parseFloat(res.m1.value);
+	m1fv=parseFloat(res.m1f.value);
+	m1p=parseFloat(m1v/m1fv*100);
+	res.per1.value=parseFloat(m1p).toFixed(2);
+	
+	var m2p=0;
+	m2v=parseFloat(res.m2.value);
+	m2fv=parseFloat(res.m2f.value);
+	m2p=parseFloat(m2v/m2fv*100);
+	res.per2.value=parseFloat(m2p).toFixed(2);
+
+	var m3p=0;
+	m3v=parseFloat(res.m3.value);
+	m3fv=parseFloat(res.m3f.value);
+	m3p=parseFloat(m3v/m3fv*100);
+	res.per3.value=parseFloat(m3p).toFixed(2);
+	
+	var m4p=0;
+	m4v=parseFloat(res.m4.value);
+	m4fv=parseFloat(res.m4f.value);
+	m4p=parseFloat(m4v/m4fv*100);
+	res.per4.value=parseFloat(m4p).toFixed(2);
+	
+	var m5p=0;
+	m5v=parseFloat(res.m5.value);
+	m5fv=parseFloat(res.m5f.value);
+	m5p=parseFloat(m5v/m5fv*100);
+	res.per5.value=parseFloat(m5p).toFixed(2);
+
+	var tot=0;
+	var totf=0;
+	var pfinal=0;
+	pfinal=((m1v+m2v+m3v+m4v+m5v)/(m1fv+m2fv+m3fv+m4fv+m3fv+m4fv+m5fv)*100);
+	res.per.value=pfinal;
+	
+
+}

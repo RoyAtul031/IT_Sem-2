@@ -1,0 +1,66 @@
+
+<html>
+<head>
+    <title>Quiz – Page 2</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body onload="startTimer()">
+<div class="container">
+
+    <div id="timer" class="timer"></div>
+    <h1 style="background-color:red;color:white;text-align:center;font-size:30px;">Quiz:Part 2</h1>
+
+    <form name="page2">
+
+        <div class="question">
+            <p>6. Which symbol is used for comments in JS?</p>
+            <input type="radio" name="q1" value="a"> //<br>
+            <input type="radio" name="q1" value="b"> ##<br>
+            <input type="radio" name="q1" value="c"> **<br>
+            <input type="radio" name="q1" value="d"> @@
+        </div>
+
+        <div class="question">
+            <p>7. CSS stands for?</p>
+            <input type="radio" name="q2" value="a"> Creative Style Sheet<br>
+            <input type="radio" name="q2" value="b"> Cascading Style Sheets<br>
+            <input type="radio" name="q2" value="c"> Color Style Sheet<br>
+            <input type="radio" name="q2" value="d"> None
+        </div>
+
+        <div class="question">
+            <p>8. Which is client-side language?</p>
+            <input type="radio" name="q3" value="a"> PHP<br>
+            <input type="radio" name="q3" value="b"> JavaScript<br>
+            <input type="radio" name="q3" value="c"> MySQL<br>
+            <input type="radio" name="q3" value="d"> Python
+        </div>
+
+        <div class="question">
+            <p>9. XHTML follows which rules?</p>
+            <input type="radio" name="q4" value="a"> SGML<br>
+            <input type="radio" name="q4" value="b"> XML<br>
+            <input type="radio" name="q4" value="c"> CSS<br>
+            <input type="radio" name="q4" value="d"> JSON
+        </div>
+
+        <div class="question">
+            <p>10. Which stores data temporarily?</p>
+            <input type="radio" name="q5" value="a"> Cookie<br>
+            <input type="radio" name="q5" value="b"> LocalStorage<br>
+            <input type="radio" name="q5" value="c"> RAM<br>
+            <input type="radio" name="q5" value="d"> HDD
+        </div>
+
+        <button type="button"
+          onclick="calculateScore(['a','b','b','b','c'],'page2','result.html')">
+          Submit
+        </button>
+
+    </form>
+</div>
+</body>
+</html>
+

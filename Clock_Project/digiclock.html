@@ -1,0 +1,31 @@
+<html>
+<head>
+<script language="JavaScript">
+
+
+function starttime()
+{
+ var today=new Date()
+ var h=today.getHours()
+ var m=today.getMinutes()
+ var s=today.getSeconds()
+ m=checkTime(m)
+ s=checkTime(s)
+ 
+ 
+ document.getElementById('clock').innerHTML="time:"+h+":"+m+":"+s
+ setTimeout("starttime()",1000)
+}
+function checkTime(i)
+{
+if(i<10)
+i="0"+i
+return i
+}
+</script>
+</head>
+<body onLoad="starttime()">
+<div id="clock" style="font-size:35px; color:#00aaff; text-shadow:2px 2px 2px blue; border:3px groove blue; background-color:pink; width:195px;height:40px">
+</div>
+</body>
+</html>

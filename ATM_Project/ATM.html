@@ -1,0 +1,104 @@
+<html>
+
+<head>
+    <title>ATM Application</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: grey;
+            text-align: center;
+        }
+
+        .atm-box {
+            background: pink;
+            padding: 20px;
+            width: 320px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 6px;
+            margin: 5px;
+            width: 90%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="atm-box">
+        <h2 style="background-color: midnightblue; color: white; text-align: center;">ATM Machine</h2>
+        <div id="login">
+            <input type="password" id="pin" placeholder="Enter PIN">
+            <button onclick="login()">Login</button>
+        </div>
+        <div id="menu" style="display: none;">
+            <p><b>Select Option</b></p>
+            <button onclick="checkBalance()">Check Balance</button><br>
+            <button onclick="deposit()">Deposit</button><br>
+            <button onclick="withdraw()">Withdraw</button><br>
+            <button onclick="exitATM()">Exit</button>
+        </div>
+        <p id="message"></p>
+    </div>
+    <script>
+        let balance = 5000;
+        let correctPin = "1234";
+        let minimumBalance = 5000;
+        function login() {
+            let enteredPin = document.getElementById("pin").value;
+            if (enteredPin === correctPin) {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("menu").style.display = "block";
+                document.getElementById("message").innerHTML = "Login Successful";
+            } else {
+                document.getElementById("message").innerHTML = "Incorrect PIN";
+            }
+        }
+        function checkBalance() {
+            document.getElementById("message").innerHTML = "Your Current Balance is Rs." + balance;
+        }
+        function deposit() {
+            let amount = prompt("Enter amount to deposit(multiple of 100):");
+            amount = parseInt(amount);
+            if (amount > 0 && amount % 100 === 0) {
+                balance += amount;
+                document.getElementById("message").innerHTML = "Rs." + amount + "deposited successfully";
+            } else {
+                document.getElementById("message").innerHTML = "Deposit amount must be a multiple of 100";
+            }
+        }
+        function withdraw() {
+            let amount = prompt("Enter amount to withdraw(multiple of 100):");
+            amount = parseInt(amount);
+            let maxWithdraw = balance - minimumBalance;
+            maxWithdraw = Math.floor(maxWithdraw / 100) * 100;
+            if (amount <= 0 || amount % 100 !== 0) {
+                document.getElementById("message").innerHTML = "Withdrawal amount must be a multiple of 100!";
+            }
+            else if (maxWithdraw <= 0) {
+                document.getElementById("message").innerHTML = "Withdrawal not allowed. Minimum balance of Rs.5000 must be maintained";
+            }
+            else if (amount > maxWithdraw) {
+                document.getElementById("message").innerHTML = "Insufficient balance! You can withdraw a maximum of Rs." + maxWithdraw;
+            }
+            else {
+                balance = amount;
+                document.getElementById("message").innerHTML = "Rs." + amount + "withdrawn successfully";
+            }
+        }
+        function exitATM() {
+            document.getElementById("menu").style.display = "none";
+            document.getElementById("message").innerHTML = "Thank you for using the ATM!";
+        }
+    </script>
+</body>
+
+</html>
